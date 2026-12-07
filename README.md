@@ -75,15 +75,6 @@ npm test
 npm start
 ```
 
-### Android APK Derleme
-`android-app/` klasörünü Android Studio ile açabilir veya Gradle ile derleyebilirsiniz:
-```bash
-cd android-app
-gradle testDebugUnitTest assembleDebug
-```
-Üretilen APK: `android-app/app/build/outputs/apk/debug/app-debug.apk`
-
----
 
 ## ❓ Sorun Giderme
 
