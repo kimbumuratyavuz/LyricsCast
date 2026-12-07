@@ -1,0 +1,22 @@
+# Dependencies & caches
+pc-server/node_modules/
+pc-server/cache/
+pc-server/node.exe
+pc-desktop/pc-server.zip
+
+# Android build outputs & local SDK paths
+android-app/.gradle/
+android-app/local.properties
+android-app/build/
+android-app/app/build/
+android-app/.idea/
+*.iml
+
+# Packaged release artifacts (published via GitHub Releases)
+LyricsCast.exe
+LyricsCast.apk
+LyricsCast-Portable.zip
+release-assets/
+_portable_stage/
+_standalone_test/
+*.log

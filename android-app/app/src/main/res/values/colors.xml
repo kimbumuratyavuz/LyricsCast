@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ember_center">#45180C</color>
+    <color name="ember_mid">#2A0D06</color>
+    <color name="ember_edge">#100503</color>
+    <color name="card_bg">#13141B</color>
+    <color name="card_border">#8F2E26</color>
+    <color name="accent_gold">#FFC82C</color>
+    <color name="accent_red">#FA3F2E</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_muted">#807A7C</color>
+    <color name="lyric_dim">#634B44</color>
+    <color name="lyric_far">#3D2B25</color>
+</resources>

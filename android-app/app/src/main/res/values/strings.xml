@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LyricsCast</string>
+    <string name="btn_prev">ÖNCE</string>
+    <string name="btn_pause">DURAK</string>
+    <string name="btn_play">OYNAT</string>
+    <string name="btn_next">SONRA</string>
+    <string name="no_song_title">Bağlantı Bekleniyor</string>
+    <string name="no_song_artist">PC seçmek için dokunun</string>
+    <string name="connected_idle_title">Şarkı Bekleniyor</string>
+    <string name="connected_idle_artist">PC\'de müzik başlatın</string>
+    <string name="lyrics_waiting">Aynı Wi-Fi ağındaki PC aranıyor…</string>
+    <string name="lyrics_idle">Bilgisayarda bir şarkı açın</string>
+    <string name="lyrics_loading">Şarkı sözleri yükleniyor…</string>
+    <string name="lyrics_not_found">Bu şarkı için söz bulunamadı</string>
+    <string name="connect_btn">BİLGİSAYARA BAĞLAN</string>
+    <string name="dialog_title">PC BAĞLANTISI</string>
+    <string name="dialog_discovered">AĞDAKİ BİLGİSAYARLAR</string>
+    <string name="dialog_scanning">Ağ taranıyor…</string>
+    <string name="dialog_manual">MANUEL IP : PORT</string>
+    <string name="dialog_qr">QR TARA</string>
+    <string name="dialog_connect">BAĞLAN</string>
+    <string name="dialog_offset">SÖZ SENKRON AYARI</string>
+    <string name="dialog_close">KAPAT</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_pad_h">14dp</dimen>
+    <dimen name="screen_pad_v">14dp</dimen>
+    <dimen name="header_pad_h">12dp</dimen>
+    <dimen name="header_pad_v">10dp</dimen>
+    <dimen name="note_box_size">38dp</dimen>
+    <dimen name="note_icon_size">20dp</dimen>
+    <dimen name="title_text_size">10sp</dimen>
+    <dimen name="artist_text_size">8sp</dimen>
+    <dimen name="time_text_size">7.5sp</dimen>
+    <dimen name="refresh_icon_size">20dp</dimen>
+
+    <dimen name="lyric_current_size">17sp</dimen>
+    <dimen name="lyric_current_min_size">11sp</dimen>
+    <dimen name="lyric_adjacent_size">10sp</dimen>
+    <dimen name="lyric_far_size">8.5sp</dimen>
+    <dimen name="lyric_gap">18dp</dimen>
+
+    <dimen name="btn_height">46dp</dimen>
+    <dimen name="btn_gap">8dp</dimen>
+    <dimen name="btn_text_size">8.5sp</dimen>
+    <dimen name="btn_primary_text_size">9.5sp</dimen>
+    <dimen name="btn_icon_size">15dp</dimen>
+</resources>

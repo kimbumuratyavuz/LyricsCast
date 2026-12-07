@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.lyricscast.app.EmberBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/screen_pad_h"
+        android:paddingTop="@dimen/screen_pad_v"
+        android:paddingRight="@dimen/screen_pad_h"
+        android:paddingBottom="@dimen/screen_pad_v">
+
+        <!-- TOP FLOATING HEADER CARD (EXACT LANDSCAPE PROPORTION FROM REFERENCE) -->
+        <LinearLayout
+            android:id="@+id/headerCard"
+            android:layout_width="@dimen/header_land_width"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/header_pad_h"
+            android:paddingTop="@dimen/header_pad_v"
+            android:paddingRight="@dimen/header_pad_h"
+            android:paddingBottom="@dimen/header_pad_v">
+
+            <FrameLayout
+                android:layout_width="@dimen/note_box_size"
+                android:layout_height="@dimen/note_box_size"
+                android:background="@drawable/bg_note_box">
+
+                <ImageView
+                    android:layout_width="@dimen/note_icon_size"
+                    android:layout_height="@dimen/note_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    app:srcCompat="@drawable/ic_music_note" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_marginRight="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="marquee"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
+                    android:text="@string/no_song_title"
+                    android:textColor="@color/text_white"
+                    android:textSize="@dimen/title_text_size" />
+
+                <TextView
+                    android:id="@+id/tvArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:ellipsize="marquee"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
+                    android:text="@string/no_song_artist"
+                    android:textColor="@color/text_muted"
+                    android:textSize="@dimen/artist_text_size" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"
+                android:singleLine="true"
+                android:text="00:00/00:00"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/time_text_size" />
+
+            <ImageView
+                android:id="@+id/btnRefresh"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:clickable="true"
+                android:contentDescription="@string/dialog_title"
+                android:focusable="true"
+                android:padding="5dp"
+                app:srcCompat="@drawable/ic_refresh" />
+        </LinearLayout>
+
+        <!-- MIDDLE 3-LINE FOCUSED LYRICS STAGE (EXACT REFERENCE DESIGN) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/syncedLyricsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp">
+
+                <!-- Hidden in landscape to preserve iconic 3-line look -->
+                <TextView
+                    android:id="@+id/tvLyricPrev2"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvLyricPrev"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/lyric_gap"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:maxLines="2"
+                    android:textColor="@color/lyric_dim"
+                    android:textSize="@dimen/lyric_adjacent_size" />
+
+                <TextView
+                    android:id="@+id/tvLyricCurrent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:lineSpacingExtra="6dp"
+                    android:maxLines="2"
+                    android:shadowColor="#AA000000"
+                    android:shadowDx="0"
+                    android:shadowDy="2"
+                    android:shadowRadius="8"
+                    android:text="@string/lyrics_waiting"
+                    android:textColor="@color/text_white"
+                    android:textSize="@dimen/lyric_current_size" />
+
+                <TextView
+                    android:id="@+id/tvLyricNext"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/lyric_gap"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:maxLines="2"
+                    android:textColor="@color/lyric_dim"
+                    android:textSize="@dimen/lyric_adjacent_size" />
+
+                <TextView
+                    android:id="@+id/tvLyricNext2"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnConnectPrompt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingLeft="18dp"
+                    android:paddingTop="10dp"
+                    android:paddingRight="18dp"
+                    android:paddingBottom="10dp"
+                    android:text="@string/connect_btn"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="9.5sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/plainLyricsScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fadingEdgeLength="28dp"
+                android:requiresFadingEdge="vertical"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvPlainLyrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:lineSpacingExtra="10dp"
+                    android:paddingLeft="24dp"
+                    android:paddingTop="16dp"
+                    android:paddingRight="24dp"
+                    android:paddingBottom="16dp"
+                    android:textColor="#E2D8D5"
+                    android:textSize="12sp" />
+            </ScrollView>
+        </FrameLayout>
+
+        <!-- BOTTOM CENTERED MEDIA CONTROL DOCK -->
+        <LinearLayout
+            android:id="@+id/controlsBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnPrev"
+                android:layout_width="@dimen/btn_side_width"
+                android:layout_height="@dimen/btn_height"
+                android:layout_marginRight="@dimen/btn_gap"
+                android:background="@drawable/bg_btn_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/btn_icon_size"
+                    android:layout_height="@dimen/btn_icon_size"
+                    android:layout_marginRight="6dp"
+                    android:contentDescription="@string/btn_prev"
+                    app:srcCompat="@drawable/ic_prev" />
+
+                <TextView
+                    android:id="@+id/tvPrevLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/btn_prev"
+                    android:textColor="@color/text_white"
+                    android:textSize="@dimen/btn_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnPlayPause"
+                android:layout_width="@dimen/btn_center_width"
+                android:layout_height="@dimen/btn_height"
+                android:layout_marginRight="@dimen/btn_gap"
+                android:background="@drawable/bg_btn_primary_pause"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivPlayPause"
+                    android:layout_width="@dimen/btn_icon_size"
+                    android:layout_height="@dimen/btn_icon_size"
+                    android:layout_marginRight="8dp"
+                    android:contentDescription="@string/btn_pause"
+                    app:srcCompat="@drawable/ic_pause" />
+
+                <TextView
+                    android:id="@+id/tvPlayPauseLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/btn_pause"
+                    android:textColor="@color/text_white"
+                    android:textSize="@dimen/btn_primary_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnNext"
+                android:layout_width="@dimen/btn_side_width"
+                android:layout_height="@dimen/btn_height"
+                android:background="@drawable/bg_btn_secondary"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNextLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/btn_next"
+                    android:textColor="@color/text_white"
+                    android:textSize="@dimen/btn_text_size" />
+
+                <ImageView
+                    android:layout_width="@dimen/btn_icon_size"
+                    android:layout_height="@dimen/btn_icon_size"
+                    android:layout_marginLeft="6dp"
+                    android:contentDescription="@string/btn_next"
+                    app:srcCompat="@drawable/ic_next" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

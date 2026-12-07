@@ -1,0 +1,2 @@
+-keep class com.lyricscast.app.** { *; }
+-dontwarn org.java_websocket.**
